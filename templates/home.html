@@ -25,6 +25,7 @@
 
         {% for tournament in tournaments %}
 
+        <!-- Tournament Card -->
         <div class="card p-3 mb-3">
 
             <div class="row align-items-center">
@@ -49,22 +50,94 @@
 
                 <div class="col-md-4 text-end">
 
-                    <a
-                        href="{{ url_for('tournament.tournament_dashboard',
+                    <!-- Continue Button -->
+                    <a href="{{ url_for('tournament.tournament_dashboard',
                         tournament_id=tournament.id) }}"
-                        class="btn btn-primary">
+                       class="btn btn-primary">
 
                         Continue
 
                     </a>
-                     <a
-        href="{{ url_for('tournament.delete_tournament',
-        tournament_id=tournament.id) }}"
-        class="btn btn-danger">
 
-        Delete
+                    <!-- Delete Button -->
+                    <button type="button"
+                            class="btn btn-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal{{ tournament.id }}">
 
-    </a>
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal fade"
+             id="deleteModal{{ tournament.id }}"
+             tabindex="-1"
+             aria-labelledby="deleteModalLabel{{ tournament.id }}"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content bg-dark text-white">
+
+                    <!-- Modal Header -->
+                    <div class="modal-header border-secondary">
+
+                        <h5 class="modal-title"
+                            id="deleteModalLabel{{ tournament.id }}">
+
+                            Confirm Deletion
+
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close btn-close-white"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+
+                    <!-- Modal Body -->
+                    <div class="modal-body text-start">
+
+                        Are you sure you want to permanently delete
+                        <strong>{{ tournament.name }}</strong>?
+
+                        All team and match data will be lost.
+                        This action cannot be undone.
+
+                    </div>
+
+
+                    <!-- Modal Footer -->
+                    <div class="modal-footer border-secondary">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+
+                            Cancel
+
+                        </button>
+
+                        <a href="{{ url_for('tournament.delete_tournament',
+                            tournament_id=tournament.id) }}"
+                           class="btn btn-danger">
+
+                            Yes, Delete
+
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -76,6 +149,7 @@
 
     {% else %}
 
+        <!-- No Tournaments -->
         <div class="text-center py-5">
 
             <h4>No tournaments yet</h4>
